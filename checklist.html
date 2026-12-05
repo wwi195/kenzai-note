@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>打ち合わせ質問メーカー | 住まいの建材ノート</title>
+<meta name="description" content="家の気になることを選ぶと、施工会社との打ち合わせで聞く質問リストと関連記事がまとまります。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html">住まいの建材ノート</a><nav aria-label="サイトメニュー"><a class="nav" href="checklist.html">質問メーカー</a> <a class="nav" href="index.html#guides">記事一覧</a></nav></div></header>
+<main>
+<header class="article-head"><div class="reading"><p class="kicker">ツール</p><h1>打ち合わせ質問メーカー</h1><p>気になることを選ぶと、施工会社に聞く質問がまとまります。コピーしてメモやLINEに貼れます。</p></div></header>
+<div class="reading article-body">
+<form id="picker" class="picker" aria-label="気になること"></form>
+<section class="questions result" aria-live="polite">
+<h2>打ち合わせで聞くこと <span id="count" class="count"></span></h2>
+<p id="empty" class="hint">上の項目を選ぶと、ここに質問が並びます。</p>
+<ol id="list"></ol>
+<div class="result-actions"><button type="button" class="button" id="copy" disabled>質問をコピー</button><span id="copied" class="hint" hidden>コピーしました</span></div>
+</section>
+<section id="reads" class="reads" hidden><h2>先に読むと話が早い記事</h2><div id="readlist" class="cards one-col"></div></section>
+<section class="author-note"><h2>筆者について</h2><p>建材メーカー勤務。住まいの建材や設備のしくみを、家づくりの打ち合わせに役立つように解説しています。</p></section>
+</div>
+</main>
+<footer class="site-footer" id="site-footer"><div class="wrap foot"><span>住まいの建材ノート</span><a href="index.html#guides">記事一覧</a></div></footer>
+<script>
+const ARTICLES = {
+  "drain-trap": {title: "排水口のにおいを止める「排水トラップ」とは", tag: "水まわり"},
+  "soundproof-drainpipe": {title: "防音排水管とは？ 上階の排水音を抑えるには", tag: "水まわり"},
+  "window": {title: "窓の寒さ対策。内窓とガラス交換はどう違う？", tag: "窓"},
+  "insulation": {title: "断熱材を比べるときは、家のどこを包むかを見る", tag: "断熱"},
+  "exterior-wall": {title: "外壁の内側にある通気層と透湿防水シート", tag: "外壁"},
+  "flooring": {title: "無垢と複合フローリング。サンプルで何を見る？", tag: "床"}
+};
+const WORRIES = [
+  {group: "水まわり", items: [
+    {id: "smell", label: "排水口からにおいがする", article: "drain-trap", qs: [
+      "この排水口のトラップはどこにあり、ふだんはどこまで清掃できますか？",
+      "水を流してもにおいが続く場合、どの接続部を点検しますか？"]},
+    {id: "noise", label: "2階のトイレ・浴室の音が気になる", article: "soundproof-drainpipe", qs: [
+      "二階のトイレや浴室の排水管は、下の階のどの部屋の天井裏や壁を通りますか？",
+      "見積もりの防音対策は、どの管や継手まで含みますか？",
+      "支持金具や床・壁の貫通部はどう納めますか？"]}
+  ]},
+  {group: "寒さ・暑さ", items: [
+    {id: "window", label: "窓ぎわが寒い・結露する", article: "window", qs: [
+      "この窓に内窓を付けると、開閉やカーテンの使い方はどう変わりますか？",
+      "ガラス交換の見積もりには、枠やすき間の点検も含まれますか？"]},
+    {id: "insul", label: "家全体の断熱が気になる", article: "insulation", qs: [
+      "断熱する範囲を断面図に示してもらえますか？",
+      "壁と天井の取り合いは、仕上げ前にいつ確認できますか？"]}
+  ]},
+  {group: "外まわり", items: [
+    {id: "wall", label: "外壁の雨漏り・湿気が心配", article: "exterior-wall", qs: [
+      "通気層の入口と出口は、この家ではどこにありますか？",
+      "窓まわりの防水を外壁材で隠す前に、写真で確認できますか？"]}
+  ]},
+  {group: "内装", items: [
+    {id: "floor", label: "床材の選び方に迷っている", article: "flooring", qs: [
+      "この品の基材と表面材、仕上げはそれぞれ何ですか？",
+      "普段の掃除方法と、傷がついたときの補修方法を教えてください。"]}
+  ]}
+];
+const picker = document.getElementById("picker");
+const list = document.getElementById("list");
+const empty = document.getElementById("empty");
+const count = document.getElementById("count");
+const copyBtn = document.getElementById("copy");
+const copied = document.getElementById("copied");
+const reads = document.getElementById("reads");
+const readlist = document.getElementById("readlist");
+const byId = {};
+
+WORRIES.forEach(g => {
+  const fs = document.createElement("fieldset");
+  const lg = document.createElement("legend");
+  lg.textContent = g.group;
+  fs.appendChild(lg);
+  g.items.forEach(it => {
+    byId[it.id] = it;
+    const lb = document.createElement("label");
+    lb.className = "chip";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = it.id;
+    lb.append(cb, document.createTextNode(it.label));
+    fs.appendChild(lb);
+  });
+  picker.appendChild(fs);
+});
+
+function selected() {
+  return [...picker.querySelectorAll("input:checked")].map(c => byId[c.value]);
+}
+function render() {
+  const sel = selected();
+  const qs = sel.flatMap(it => it.qs);
+  list.replaceChildren(...qs.map(q => { const li = document.createElement("li"); li.textContent = q; return li; }));
+  empty.hidden = qs.length > 0;
+  count.textContent = qs.length ? `（${qs.length}問）` : "";
+  copyBtn.disabled = qs.length === 0;
+  copied.hidden = true;
+  const arts = [...new Set(sel.map(it => it.article))];
+  reads.hidden = arts.length === 0;
+  readlist.replaceChildren(...arts.map(k => {
+    const a = document.createElement("a");
+    a.className = "card"; a.href = k + ".html";
+    const t = document.createElement("span"); t.className = "tag"; t.textContent = ARTICLES[k].tag;
+    const h = document.createElement("h3"); h.textContent = ARTICLES[k].title;
+    a.append(t, h); return a;
+  }));
+}
+picker.addEventListener("change", render);
+copyBtn.addEventListener("click", async () => {
+  const text = "【打ち合わせで聞くこと】\n" + [...list.children].map((li, i) => `${i + 1}. ${li.textContent}`).join("\n");
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  copied.hidden = false;
+});
+render();
+</script>
+<script src="https://wwi195.github.io/site-analytics/tracker.js?v=1" data-site-id="kenzai-note"></script>
+</body>
+</html>

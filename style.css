@@ -73,3 +73,62 @@ h1, h2, h3 { text-wrap: balance; }
     font-size: clamp(1.25rem, 6vw, 1.95rem);
   }
 }
+
+/* 打ち合わせ質問メーカー */
+.picker fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 12px 16px 16px;
+  margin: 0 0 14px;
+}
+.picker legend {
+  font-weight: 700;
+  color: #315d47;
+  padding: 0 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 8px 0 0;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.chip:has(input:checked) {
+  background: var(--lime);
+  border-color: #487e5e;
+  font-weight: 700;
+}
+.chip input { accent-color: #315d47; }
+.result { margin-top: 24px; }
+.result ol { margin: 8px 0 0; padding-left: 1.6em; }
+.result li + li { margin-top: 6px; }
+.count { font-size: .95rem; color: var(--muted); }
+.hint { color: var(--muted); font-size: .92rem; }
+.result-actions { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.result-actions .button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.result-actions .button:disabled { opacity: .45; cursor: not-allowed; }
+.reads { margin-bottom: 30px; }
+.reads h2 { margin-bottom: 12px; }
+.cards.one-col { grid-template-columns: 1fr; }
+.tool-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 20px 24px;
+  margin-top: 32px;
+  border-radius: 10px;
+  background: var(--lime);
+}
+.tool-banner h2 { font-size: 1.25rem; margin: 0; }
+.tool-banner p { margin: 2px 0 0; color: var(--ink); }
+.tool-banner .button { background: var(--forest); color: #fff; }
+.tool-banner .button:hover { background: #1d5444; }
+.tool-link { margin-top: 14px; }
+.tool-link a { font-weight: 700; }
