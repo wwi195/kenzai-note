@@ -249,3 +249,29 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 }
 .featured-plate::before, .article-plate::before { z-index: 1; }
 .article-head h1 { text-wrap: balance; }
+
+.entry h3 { color: var(--ink); }
+.entry .category { font-size: .6875rem; line-height: 1.45; }
+.entry .specimen .number {
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 400;
+}
+.entry .entry-arrow { opacity: .65; }
+.entry .category {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 5px;
+}
+.entry h3 { font-size: clamp(1.4375rem, 2.6vw, 2rem); line-height: 1.32; }
+.entry-copy p {
+  font-size: .75rem;
+  color: #77736d;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
