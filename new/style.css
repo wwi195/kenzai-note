@@ -275,3 +275,59 @@ a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+
+/* 打ち合わせ質問メーカー */
+.qm-tool { max-width: 1040px; padding-bottom: 48px; }
+.qm-tool.qm-intro { padding-block: 24px; }
+.qm-tool.qm-intro h1 { font-size: clamp(1.8rem, 4.5vw, 3.45rem); letter-spacing: .025em; }
+.qm-tool.qm-intro h1 span { display: inline-block; }
+.qm-tool.qm-intro p { color: var(--muted); margin-top: 8px; font-size: .9rem; }
+.qm-tool h2 { font-size: 1.4rem; }
+.qm-selection-head, .qm-result-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.qm-counter { font-size: .75rem; color: var(--red); font-weight: bold; white-space: nowrap; }
+.qm-tool fieldset { margin: 0; border: 0; padding: 0; min-inline-size: 0; }
+.qm-tool legend { padding: 0; color: var(--red); font-size: .875rem; font-weight: bold; }
+.qm-tool legend span { display: none; }
+.qm-choice { display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: .875rem; line-height: 1.5; min-height: 36px; }
+.qm-choice input { accent-color: var(--red); margin: 0; flex: 0 0 auto; width: 15px; height: 15px; }
+.qm-choice:has(input:checked) { color: var(--red); font-weight: bold; }
+.qm-tool button { font: inherit; cursor: pointer; }
+.qm-tool button:focus-visible, .qm-choice:has(:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; }
+#qm-copy { background: var(--red); color: var(--sheet); border: 1px solid var(--red); padding: 9px 16px; font-weight: bold; width: 100%; }
+#qm-copy:disabled { opacity: .55; cursor: default; }
+#qm-status { font-size: .8rem; }
+#qm-status:not(:empty) { margin-top: 6px; }
+#qm-empty { color: var(--muted); font-size: .875rem; margin: 10px 0 14px; }
+#qm-questions { padding-left: 1.4em; font-size: .875rem; line-height: 1.65; }
+#qm-questions li { padding: 4px 0; }
+#qm-questions li::marker { color: var(--red); }
+#qm-references { margin-top: 24px; }
+#qm-references h2 { margin-bottom: 10px; }
+#qm-related { display: grid; gap: 8px; }
+#qm-related a { display: block; border: 1px solid var(--rule); padding: 8px 12px; background: var(--sheet); font-size: .8rem; }
+.qm-copy-buffer { position: fixed; top: 0; left: -9999px; }
+@media (max-width: 640px) {
+  .qm-tool.wrap { width: calc(100% - 32px); }
+}
+
+.qm-tool { max-width: 920px; }
+.qm-house { position: relative; width: 100%; background: #ecede4; border: 1px solid var(--rule); }
+.qm-house svg { display: block; width: 100%; }
+.qm-pin { position: absolute; transform: translate(-50%, -50%); border: 1px solid var(--ink); background: var(--sheet); color: var(--ink); padding: 2px 7px; font-size: .75rem; font-weight: bold; white-space: nowrap; min-height: 30px; }
+.qm-pin[aria-pressed="true"] { background: var(--red); color: var(--sheet); border-color: var(--red); }
+.qm-pin:nth-of-type(1) { left: 32%; top: 64%; }
+.qm-pin:nth-of-type(2) { left: 80%; top: 49%; }
+.qm-pin:nth-of-type(3) { left: 66%; top: 60%; }
+.qm-pin:nth-of-type(4) { left: 58%; top: 77%; }
+.qm-pin:nth-of-type(5) { left: 87%; top: 84%; }
+.qm-form-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+.qm-selection-head { margin-top: 12px; }
+.qm-tool fieldset { margin-top: 8px; padding: 7px 13px 10px; border: 1px solid var(--rule); }
+.qm-result { background: var(--sheet); border: 1px solid var(--rule); border-top: 3px solid var(--red); padding: 15px; }
+@media(max-width: 700px) { .qm-form-layout { grid-template-columns: 1fr; } }
+
+.qm-breadcrumb { margin-bottom: 8px; color: var(--muted); font-size: .875rem; }
+.qm-article-link { margin-top: 18px; color: var(--red); }
+.qm-entry-link { margin-block: 14px; }
+.qm-entry-link a { color: var(--red); font-weight: 700; }

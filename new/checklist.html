@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="住まいの気になることを選び、施工会社に聞く質問をまとめます。">
+  <title>打ち合わせ質問メーカー | 住まいの建材ノート</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html">住まいの建材ノート</a><nav aria-label="サイトメニュー"><a class="nav" href="index.html#guides">記事一覧</a></nav></div></header>
+<main>
+  <header><div class="qm-tool wrap qm-intro"><nav class="qm-breadcrumb" aria-label="パンくずリスト"><a href="index.html#guides">記事一覧</a> <span aria-hidden="true">›</span> <span aria-current="page">打ち合わせ質問メーカー</span></nav><h1><span>打ち合わせ</span><wbr><span>質問メーカー</span></h1><p>家の図から場所を選び、気になることに印を付けます。</p></div></header>
+  <div class="qm-tool wrap">
+    <div class="qm-form-layout">
+      <section aria-labelledby="qm-selection-title">
+        <div class="qm-house"><svg viewBox="0 0 360 225" aria-hidden="true">
+<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#a79a86"/></pattern></defs>
+<path d="M15 184H347M33 185v21h293v-21" fill="url(#hatch)" stroke="#a79a86"/>
+<path d="M53 180V89L165 27l119 62v91Z" fill="#faf7ee" stroke="#27241f" stroke-width="2"/>
+<path d="M41 95l124-71 132 71M56 102h227M56 172h227M58 180h223M172 104v68" fill="none" stroke="#27241f" stroke-width="3"/>
+<path d="M139 74l26-15 28 15v24h-54ZM215 111h51v39h-51Z" fill="#ecede4" stroke="#27241f" stroke-width="2"/>
+<path d="M240 112v38m-24-19h50M70 144h81l-6 18H77Zm12 0v-16h12v7m24 40v20h193v-13" fill="none" stroke="#982e21" stroke-width="2"/>
+<path d="M283 104v68h-10v-68Z" fill="url(#hatch)" stroke="#a79a86"/>
+<ellipse cx="311" cy="182" rx="17" ry="5" fill="#ecede4" stroke="#27241f"/>
+</svg><button type="button" class="qm-pin" data-group="0" aria-controls="qm-picker" aria-pressed="true">水まわり</button><button type="button" class="qm-pin" data-group="1" aria-controls="qm-picker" aria-pressed="false">外壁</button><button type="button" class="qm-pin" data-group="2" aria-controls="qm-picker" aria-pressed="false">窓</button><button type="button" class="qm-pin" data-group="3" aria-controls="qm-picker" aria-pressed="false">床</button><button type="button" class="qm-pin" data-group="4" aria-controls="qm-picker" aria-pressed="false">外構</button></div>
+        <div class="qm-selection-head"><h2 id="qm-selection-title">気になること</h2><output class="qm-counter" id="qm-count" aria-live="polite"></output></div>
+        <form id="qm-picker" aria-label="気になること">
+          <fieldset data-section="0">
+            <legend>水まわり</legend>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="drain-trap"><span>水を流しても排水口のにおいが取れない</span></label>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="soundproof-drainpipe"><span>上の階で水を流すと下の部屋に音が響く</span></label>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="washer-drain"><span>洗濯機を替えると排水口が真下に来そう</span></label>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="kitchen-relocation-drain"><span>キッチンを移した先でも排水できるか心配</span></label>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="slow-drain-check"><span>台所のシンクの水がなかなか引かない</span></label>
+          </fieldset>
+          <fieldset data-section="1" hidden>
+            <legend>外壁</legend>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="insulation"><span>家のどこまで断熱材が入るのか知りたい</span></label>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="exterior-wall"><span>外壁の裏に入った雨水が残らないか心配</span></label>
+          </fieldset>
+          <fieldset data-section="2" hidden>
+            <legend>窓</legend>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="window"><span>窓の近くが寒くて、結露も気になる</span></label>
+          </fieldset>
+          <fieldset data-section="3" hidden>
+            <legend>床</legend>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="flooring"><span>床材のさわり心地や手入れの違いが気になる</span></label>
+          </fieldset>
+          <fieldset data-section="4" hidden>
+            <legend>外構</legend>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="drainage-box"><span>庭の排水ますの上を駐車場にできるか心配</span></label>
+            <label class="qm-choice"><input type="checkbox" name="topic" value="backflow-heavy-rain"><span>大雨のたびに排水口から水が上がってくる</span></label>
+          </fieldset>
+        </form>
+      </section>
+      <section class="qm-result" aria-labelledby="qm-result-title">
+        <div class="qm-result-head"><h2 id="qm-result-title">打ち合わせで聞くこと</h2><output id="qm-total" class="qm-counter" aria-live="polite"></output></div>
+        <p id="qm-empty">気になることを選ぶと、ここに質問が並びます。</p>
+        <ol id="qm-questions"></ol>
+        <div><button type="button" id="qm-copy" disabled>質問をコピー</button><p id="qm-status" role="status"></p></div>
+      </section>
+    </div>
+    <section id="qm-references" hidden><h2>関連記事</h2><div id="qm-related"></div></section>
+  </div>
+</main>
+<footer class="site-footer" id="site-footer"><div class="wrap foot"><span>住まいの建材ノート</span><a href="index.html#guides">記事一覧</a></div></footer>
+<script>
+const topics = [
+  {
+    "slug": "drain-trap",
+    "group": 0,
+    "label": "水を流しても排水口のにおいが取れない",
+    "questions": [
+      "この排水口では、においを防ぐ水（封水）がどこにたまり、点検時に水が残っているか確認できますか？",
+      "掃除のときに外した部品が、説明書どおりに取り付けられているか見てもらえますか？",
+      "水を流してもにおいが続く場合、器具や排水管のどの接続部を点検しますか？"
+    ],
+    "title": "排水口のにおいを止める「排水トラップ」とは"
+  },
+  {
+    "slug": "soundproof-drainpipe",
+    "group": 0,
+    "label": "上の階で水を流すと下の部屋に音が響く",
+    "questions": [
+      "上の階のトイレや浴室の排水管は、下の階のどの部屋の天井裏や壁を通りますか？",
+      "見積もりの防音対策には、まっすぐな管に加えて曲がりや分岐の接続部も含まれますか？",
+      "管を支える金具には、振動を抑えるゴムなどを入れますか？"
+    ],
+    "title": "防音排水管とは？上階の排水音を抑えるには"
+  },
+  {
+    "slug": "window",
+    "group": 2,
+    "label": "窓の近くが寒くて、結露も気になる",
+    "questions": [
+      "室内側に窓を足す内窓を付ける奥行きはあり、取っ手やカーテンに当たらず開閉できますか？",
+      "今の窓枠を使って、ガラスの間に空間がある複層ガラスに交換できますか？",
+      "結露がガラスの中央と枠のどちらに出るかを伝えれば、枠やすき間の状態も見てもらえますか？"
+    ],
+    "title": "窓の寒さ対策。内窓とガラス交換はどう違う？"
+  },
+  {
+    "slug": "insulation",
+    "group": 1,
+    "label": "家のどこまで断熱材が入るのか知りたい",
+    "questions": [
+      "床・壁と、上部は天井か屋根のどちらで断熱するかを、断面図に示してもらえますか？",
+      "床と壁の境目や吹き抜けでは、断熱材がどこでどうつながりますか？",
+      "仕上げで隠れる前に、誰がどの工程で断熱材のすき間を点検し、場所が分かる写真を残せますか？"
+    ],
+    "title": "断熱材を比べるときは、家のどこを包むかを見る"
+  },
+  {
+    "slug": "exterior-wall",
+    "group": 1,
+    "label": "外壁の裏に入った雨水が残らないか心配",
+    "questions": [
+      "外壁の裏の空気の通り道（通気層）は、どこから空気が入り、どこから抜けますか？",
+      "窓のまわりでは、水の浸入を抑えて水蒸気を逃がすシート（透湿防水シート）をどうつなぎ、入り込んだ水をどこから外へ出しますか？",
+      "外壁材を張る前に、窓のまわりの防水の仕上がりを写真で見せてもらえますか？"
+    ],
+    "title": "外壁の内側にある通気層と透湿防水シート"
+  },
+  {
+    "slug": "flooring",
+    "group": 3,
+    "label": "床材のさわり心地や手入れの違いが気になる",
+    "questions": [
+      "一枚の木材でできた無垢と、土台に表面材を重ねた複合の候補を、表面と切り口が見える見本で比べられますか？",
+      "候補の床材は水拭きできますか？",
+      "候補の床材に傷が付いた場合、どんな補修ができ、傷のある部分だけを張り替えられますか？"
+    ],
+    "title": "無垢と複合フローリング。サンプルで何を見る？"
+  },
+  {
+    "slug": "drainage-box",
+    "group": 4,
+    "label": "庭の排水ますの上を駐車場にできるか心配",
+    "questions": [
+      "排水図やふたの表示を見て、台所などの水が通る汚水ますと雨水ますの位置を外構図に示してもらえますか？",
+      "舗装後は、どこに立ってますのふたを開け、清掃できますか？",
+      "車を止める位置とふたが重なる場合、このますとふたの上に車が載ってもよいですか？"
+    ],
+    "title": "汚水ますの上に駐車場や物置は置ける？外構工事の前に確認すること"
+  },
+  {
+    "slug": "washer-drain",
+    "group": 0,
+    "label": "洗濯機を替えると排水口が真下に来そう",
+    "questions": [
+      "今の洗濯機パン（洗濯機を置く受け皿）に、候補の機種を置いて排水ホースも受け皿の中でつなげますか？",
+      "排水口が真下に来る場合、脚が排水口の部品に重ならない位置に、あて板を使って設置できますか？",
+      "設置後はどこから手を入れれば、排水口の掃除に必要な部品を外せますか？"
+    ],
+    "title": "洗濯機の排水口が真下に来る？買い替え前の洗濯機パンのサイズ確認"
+  },
+  {
+    "slug": "backflow-heavy-rain",
+    "group": 4,
+    "label": "大雨のたびに排水口から水が上がってくる",
+    "questions": [
+      "水が上がった器具と階を排水図に示せば、敷地内の配管のどこからどこまでを調べてもらえますか？",
+      "発生した時刻と雨の状況に加え、雨がやんでから水の逆流が収まるまでの変化も点検に使えますか？",
+      "敷地内の配管で原因の場所が分からない場合、下水道の窓口に伝えられるよう、点検した範囲を教えてもらえますか？"
+    ],
+    "title": "大雨でトイレや排水口から水が上がったら？ 逆流時の水のうと相談前の記録"
+  },
+  {
+    "slug": "kitchen-relocation-drain",
+    "group": 0,
+    "label": "キッチンを移した先でも排水できるか心配",
+    "questions": [
+      "移動先のシンクから今の排水管につなぐ位置まで、排水に必要な勾配（水が流れる向きの傾き）を取れますか？",
+      "今の排水管を使う案では、管の状態や水漏れの有無を事前に調べてもらえますか？",
+      "配管案ごとに、見積もりに含まれる床の張り直し範囲と、隣の部屋との段差の有無を示してもらえますか？"
+    ],
+    "title": "キッチンを移動するとき、排水管と床工事は何を確認する？"
+  },
+  {
+    "slug": "slow-drain-check",
+    "group": 0,
+    "label": "台所のシンクの水がなかなか引かない",
+    "questions": [
+      "台所とほかの排水口の流れ方や、症状が始まった時期を伝えると、訪問時にどこまで点検してもらえますか？",
+      "点検だけで作業を見送った場合、見積料や出張費を含めていくらかかりますか？",
+      "点検後に清掃や工事が必要な場合、依頼する前に作業の範囲と追加費用を示してもらえますか？"
+    ],
+    "title": "キッチンの排水が遅いとき、業者を呼ぶ前に何を確認する？"
+  }
+];
+const picker = document.querySelector('#qm-picker');
+const checks = [...picker.elements].filter(element => element.name === 'topic');
+const pins = [...document.querySelectorAll('.qm-pin')];
+const sections = [...picker.querySelectorAll('fieldset')];
+const list = document.querySelector('#qm-questions');
+const related = document.querySelector('#qm-related');
+const copy = document.querySelector('#qm-copy');
+const status = document.querySelector('#qm-status');
+let selected = [];
+
+function render() {
+  const checked = new Set(checks.filter(check => check.checked).map(check => check.value));
+  selected = topics.filter(topic => checked.has(topic.slug));
+  const questions = selected.flatMap(topic => topic.questions);
+  list.replaceChildren(...questions.map(question => {
+    const line = document.createElement('li');
+    line.textContent = question;
+    return line;
+  }));
+  related.replaceChildren(...selected.map(topic => {
+    const link = document.createElement('a');
+    link.href = topic.slug + '.html';
+    link.textContent = topic.title;
+    return link;
+  }));
+  document.querySelector('#qm-references').hidden = !selected.length;
+  document.querySelector('#qm-empty').hidden = !!selected.length;
+  document.querySelector('#qm-count').textContent = selected.length + '項目選択';
+  document.querySelector('#qm-total').textContent = questions.length + '問';
+  copy.disabled = !selected.length;
+  status.textContent = '';
+}
+
+function showGroup(group) {
+  pins.forEach(pin => pin.setAttribute('aria-pressed', String(pin.dataset.group === group)));
+  sections.forEach(section => { section.hidden = section.dataset.section !== group; });
+}
+
+picker.addEventListener('change', render);
+pins.forEach(pin => pin.addEventListener('click', () => showGroup(pin.dataset.group)));
+
+const slug = (new URLSearchParams(location.search).get('pick') || '').replace(/\.html$/, '');
+const initial = checks.find(check => check.value === slug);
+if (initial) {
+  initial.checked = true;
+  showGroup(initial.closest('fieldset').dataset.section);
+}
+render();
+
+copy.addEventListener('click', async () => {
+  const questions = selected.flatMap(topic => topic.questions);
+  const text = [
+    '【打ち合わせで聞くこと】',
+    ...questions.map((question, index) => (index + 1) + '. ' + question),
+    '',
+    '【参照した記事】',
+    ...selected.map(topic => '・' + topic.title)
+  ].join('\n');
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch {
+    const field = document.createElement('textarea');
+    field.className = 'qm-copy-buffer';
+    field.readOnly = true;
+    field.value = text;
+    document.body.append(field);
+    field.select();
+    try { copied = document.execCommand('copy'); }
+    catch { copied = false; }
+    finally { field.remove(); copy.focus(); }
+  }
+  status.textContent = copied ? 'コピーしました。' : 'コピーできませんでした。質問文を選んでコピーしてください。';
+});
+</script>
+  <script src="https://wwi195.github.io/site-analytics/tracker.js?v=1" data-site-id="kenzai-note"></script>
+</body>
+</html>
